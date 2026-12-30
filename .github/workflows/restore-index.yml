@@ -15,10 +15,10 @@ jobs:
           fetch-depth: 0
       - name: Restore index.html from the uploaded file in history
         run: |
-          git show 607e43e32e8e7150c2b26be59de9510f55063708:rauca-les-deux-nuits-de-dey.html > index.html
+          git show aec630a2f034cfabb3168618703e7411d81cb224:rauca-les-deux-nuits-de-dey.html > index.html
           ls -l index.html
           git config user.name "adrienkamali-cloud"
           git config user.email "adrienkamali-cloud@users.noreply.github.com"
           git add index.html
-          git commit -m "Restore index.html content from rauca-les-deux-nuits-de-dey.html" || echo "nothing to commit, working tree clean"
+          git commit -m "Restore index.html content from rauca-les-deux-nuits-de-dey.html" || echo "nothing to commit"
           git push
