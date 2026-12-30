@@ -30,7 +30,7 @@
         --bottom-pad: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
       }
       * { box-sizing: border-box; }
-      html { scroll-behavior: smooth; }
+      html { scroll-behavior: smooth; overflow-x: clip; }
       body {
         margin: 0;
         background: var(--bg);
@@ -40,7 +40,12 @@
         line-height: 1.65;
         padding-bottom: var(--bottom-pad);
         -webkit-font-smoothing: antialiased;
+        -webkit-text-size-adjust: 100%;
+        text-size-adjust: 100%;
+        overflow-x: clip;
+        overflow-wrap: break-word;
       }
+      a, button { -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
       ::selection { background: var(--gold-soft); color: var(--ink); }
       a { color: var(--gold); }
       img { max-width: 100%; display: block; }
@@ -337,6 +342,131 @@
         .names, .method-grid, .two-col, .catalog-grid, .maison-grid, .buy-grid { grid-template-columns: 1fr; }
         .nav nav { gap: 0.1rem 1rem; }
         .forthcoming { flex-direction: column; align-items: flex-start; }
+      }
+
+      /* ---------- Mobile : tablette et téléphone ---------- */
+      @media (max-width: 48rem) {
+        .wrap { padding: 0 1.25rem; }
+        /* En-tête empilé : marque sur une ligne, navigation dessous, pleine largeur */
+        header.site { position: sticky; }
+        .nav {
+          flex-direction: column; align-items: stretch;
+          min-height: 0; gap: 0.15rem;
+          padding-top: 0.65rem; padding-bottom: 0.65rem;
+        }
+        .brand { padding: 0.15rem 0 0.45rem; }
+        .brand-logo { width: 2.7rem; height: 2.7rem; border-radius: 7px; }
+        .brand .brand-house { font-size: 1.18rem; }
+        .brand .brand-mark { font-size: 0.76rem; letter-spacing: 0.32em; }
+        .nav nav {
+          width: 100%;
+          border-top: 1px solid var(--line-soft);
+          padding-top: 0.35rem;
+          display: flex; flex-wrap: wrap; align-items: center;
+          gap: 0.1rem 1.05rem;
+        }
+        .nav nav a {
+          min-height: 2.75rem; padding: 0.5rem 0.15rem;
+          font-size: 1rem;
+        }
+        .lang-switch { margin-left: auto; padding: 0.18rem; }
+        .lang-switch button { min-height: 2.5rem; padding: 0.45rem 0.85rem; }
+
+        .hero-inner { padding: 2.6rem 0 3rem; max-width: none; }
+        .hero-logo { width: 5.6rem; margin-bottom: 1.4rem; border-radius: 12px; }
+        .hero-mark { letter-spacing: 0.3em; font-size: 0.92rem; margin-bottom: 1rem; }
+        h1 { font-size: clamp(2.4rem, 11vw, 3.2rem); margin-bottom: 1.1rem; }
+        .hero-lede { font-size: 1.18rem; line-height: 1.55; }
+        .hero-domains { font-size: 0.94rem; letter-spacing: 0.13em; line-height: 1.9; margin-bottom: 2rem; }
+
+        section { padding: 2.9rem 0; }
+        .latest { padding: 2.7rem 0; }
+        .rubriques { padding: 2.4rem 0 3rem; }
+        h2 { font-size: clamp(1.85rem, 7.5vw, 2.4rem); margin-bottom: 1.25rem; }
+        .section-label { letter-spacing: 0.22em; font-size: 0.9rem; margin-bottom: 0.9rem; }
+        .prose p { font-size: 1.1rem; }
+        .page-head { padding-top: 1.7rem; }
+        .back-home { display: inline-flex; align-items: center; min-height: 2.75rem; margin-bottom: 0.6rem; }
+
+        .feature-grid { gap: 1.9rem; }
+        .cover-frame { max-width: min(16.5rem, 76vw); }
+        .feature-title { font-size: clamp(2.05rem, 9vw, 2.7rem); }
+        .feature-subtitle { font-size: 1.14rem; }
+        .feature-lede { font-size: 1.1rem; margin-bottom: 1.6rem; }
+
+        .catalog-grid { gap: 1.2rem; margin-top: 2rem; }
+        .book-card, .buy-card { padding: 1.5rem 1.3rem; }
+        .book-card h3, .buy-card h3 { font-size: 1.4rem; }
+        .buy-card .price { font-size: 2rem; }
+        .buy-grid { gap: 1.2rem; margin-top: 2rem; }
+        .book-card .card-foot a, .buy-card .buy-links a {
+          display: inline-flex; align-items: center; min-height: 2.5rem;
+        }
+
+        .arc { margin-top: 1.8rem; }
+        .arc li { grid-template-columns: 2.3rem 1fr; gap: 0.85rem; padding: 1rem 0; }
+        .arc h3 { font-size: 1.25rem; }
+        .arc p { font-size: 1.02rem; }
+        .method-item { padding: 1.25rem 0; }
+        .method-item h3 { font-size: 1.3rem; }
+
+        .excerpt-box { padding: 1.6rem 1.3rem; }
+        .excerpt-box h3 { font-size: 1.5rem; margin-bottom: 1.3rem; }
+        .excerpt-body p { font-size: 1.1rem; line-height: 1.7; }
+        .excerpt-body p:first-of-type::first-letter { font-size: 2.9em; }
+        .excerpt-body blockquote { font-size: 1.16rem; padding-left: 1rem; margin: 1.4rem 0; }
+
+        .names { gap: 1.9rem; margin-top: 2.2rem; }
+        .name-card h3 { font-size: 1.45rem; }
+        .memorial-close { margin-top: 2.2rem; font-size: 1.1rem; }
+
+        .rubriques-grid { gap: 1.1rem; margin-top: 1.7rem; }
+        .rubrique-card { padding: 1.45rem 1.3rem; }
+        .rubrique-card h3 { font-size: 1.45rem; }
+        .teaser { padding: 1.25rem 1.3rem; gap: 1.15rem; margin-top: 1.1rem; }
+        .teaser h3 { font-size: 1.4rem; line-height: 1.25; }
+
+        .forthcoming { padding: 1.6rem 1.3rem; margin-top: 1.8rem; }
+        .forthcoming h3 { font-size: 1.65rem; }
+        .forthcoming .status { white-space: normal; text-align: center; }
+
+        .maison-grid { gap: 1.6rem; }
+        .word-block .word { letter-spacing: 0.1em; }
+
+        .contact-line { font-size: 1.1rem; }
+        .contact-line a { overflow-wrap: anywhere; }
+        .mail-row { gap: 0.6rem; margin-top: 0.55rem; }
+        .copy-mail { min-height: 2.75rem; padding: 0.55rem 1rem; font-size: 1rem; }
+
+        footer.site { padding: 2rem 0 calc(2rem + var(--bottom-pad)); }
+        .foot-grid { flex-direction: column; align-items: flex-start; gap: 0.7rem; }
+        .foot-grid a { display: inline-flex; align-items: center; min-height: 2.5rem; overflow-wrap: anywhere; }
+      }
+
+      /* ---------- Mobile : téléphone étroit ---------- */
+      @media (max-width: 40rem) {
+        body { font-size: 1.06rem; line-height: 1.6; }
+        /* Boutons pleine largeur, faciles à toucher */
+        .cta-row { flex-direction: column; align-items: stretch; gap: 0.75rem; }
+        .cta-row .btn { width: 100%; min-height: 3.25rem; padding: 0.8rem 1.1rem; text-align: center; }
+        .excerpt-actions { flex-direction: column; align-items: stretch; }
+        .excerpt-actions .btn { width: 100%; min-height: 3.25rem; text-align: center; }
+        .badge-new { letter-spacing: 0.16em; font-size: 0.86rem; }
+        .cover-caption { font-size: 0.92rem; }
+        .soon-slot { font-size: 1rem; }
+      }
+
+      @media (max-width: 26.5rem) {
+        .wrap { padding: 0 1rem; }
+        .nav nav { gap: 0.05rem 0.85rem; }
+        .nav nav a { font-size: 0.97rem; }
+        h1 { font-size: 2.25rem; }
+        /* Le teaser passe en colonne : couverture au-dessus, texte dessous */
+        .teaser { grid-template-columns: 1fr; }
+        .teaser img { width: 6.5rem; }
+        .hero-domains span { padding: 0 0.2rem; }
+        .mail-row { flex-direction: column; align-items: flex-start; }
+        .copy-mail { width: 100%; }
       }
     </style>
   </head>
