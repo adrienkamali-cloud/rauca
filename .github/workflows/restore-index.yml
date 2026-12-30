@@ -15,7 +15,7 @@ jobs:
           fetch-depth: 0
       - name: Restore index.html from the uploaded file in history
         run: |
-          git show 30af2cb:rauca-les-deux-nuits-de-dey.html > index.html
+          git show a199a27:rauca-les-deux-nuits-de-dey.html > index.html
           ls -l index.html
           git config user.name "adrienkamali-cloud"
           git config user.email "adrienkamali-cloud@users.noreply.github.com"
